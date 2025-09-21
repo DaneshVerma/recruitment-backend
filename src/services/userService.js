@@ -84,11 +84,8 @@ class UserService {
 
     // Find user
     const cacheKey = `user:email:${email}`;
-    let user = await this.cacheRepository.get(cacheKey);
-    if (!user) {
-      user = await this.userRepository.findUserByEmail(email);
-      if (user) await this.cacheRepository.set(cacheKey, user, 3600);
-    }
+    let user = await this.userRepository.findUserByEmail(email);
+
     if (!user) throw new AppError("Invalid credentials", 401);
 
     // Verify password

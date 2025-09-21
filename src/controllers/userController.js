@@ -1,4 +1,4 @@
-const UserService = require("../services/userService");
+const UserService = require("../services/userService.js");
 const { AppError } = require("../utils/errors");
 
 class UserController {
@@ -6,7 +6,7 @@ class UserController {
     this.userService = new UserService();
   }
 
-  async register(req, res, next) {
+  register = async (req, res, next) => {
     try {
       const userData = req.body;
       const result = await this.userService.register(userData);
@@ -14,9 +14,9 @@ class UserController {
     } catch (error) {
       next(error);
     }
-  }
+  };
 
-  async login(req, res, next) {
+  login = async (req, res, next) => {
     try {
       const { email, password } = req.body;
       const result = await this.userService.login({ email, password });
@@ -26,7 +26,7 @@ class UserController {
     }
   }
 
-  async getUser(req, res, next) {
+  getUser = async (req, res, next) => {
     try {
       const { id } = req.params;
       const user = await this.userService.getUser(id);
@@ -36,7 +36,7 @@ class UserController {
     }
   }
 
-  async updateUser(req, res, next) {
+  updateUser = async (req, res, next) => {
     try {
       const { id } = req.params;
       const userData = req.body;
