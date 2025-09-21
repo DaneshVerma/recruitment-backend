@@ -20,11 +20,12 @@ class UserController {
     try {
       const { email, password } = req.body;
       const result = await this.userService.login({ email, password });
+      res.cookie("token", result.token);
       res.status(200).json({ success: true, data: result });
     } catch (error) {
       next(error);
     }
-  }
+  };
 
   getUser = async (req, res, next) => {
     try {
@@ -34,7 +35,7 @@ class UserController {
     } catch (error) {
       next(error);
     }
-  }
+  };
 
   updateUser = async (req, res, next) => {
     try {
@@ -45,7 +46,7 @@ class UserController {
     } catch (error) {
       next(error);
     }
-  }
+  };
 }
 
 module.exports = new UserController();
